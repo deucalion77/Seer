@@ -1,0 +1,45 @@
+{
+  "index_patterns": ["observations*"],
+  "template": {
+    "settings": {
+      "number_of_shards": 1,
+      "number_of_replicas": 0,
+      "refresh_interval": "1s"
+    },
+    "mappings": {
+      "dynamic": true,
+      "properties": {
+        "obs_id": { "type": "keyword" },
+        "scan_id": { "type": "keyword" },
+        "source": { "type": "keyword" },
+
+        "asset_id": { "type": "keyword" },
+        "ip": { "type": "ip" },
+        "timestamp": { "type": "date" },
+
+        "services": {
+          "type": "nested",
+          "properties": {
+            "service_id": { "type": "keyword" },
+            "port": { "type": "integer" },
+            "proto": { "type": "keyword" },
+            "product": { "type": "keyword" },
+            "version": { "type": "keyword" },
+            "banner_hash": { "type": "keyword" }
+          }
+        },
+
+        "findings": {
+          "type": "nested",
+          "properties": {
+            "finding_id": { "type": "keyword" },
+            "type": { "type": "keyword" },
+            "severity": { "type": "keyword" },
+            "status": { "type": "keyword" },
+            "cve_id": { "type": "keyword" }
+          }
+        }
+      }
+    }
+  }
+}

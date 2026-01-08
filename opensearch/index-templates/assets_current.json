@@ -1,0 +1,100 @@
+{
+  "index_patterns": ["assets_current*"],
+  "template": {
+    "settings": {
+      "number_of_shards": 1,
+      "number_of_replicas": 0,
+      "refresh_interval": "1s"
+    },
+    "mappings": {
+      "dynamic": true,
+      "properties": {
+        "asset_id": { "type": "keyword" },
+        "ip": { "type": "ip" },
+
+        "hostname": {
+          "type": "keyword",
+          "fields": {
+            "text": { "type": "text" }
+          }
+        },
+
+        "tags": { "type": "keyword" },
+        "env": { "type": "keyword" },
+        "owner": { "type": "keyword" },
+
+        "device_type": { "type": "keyword" },
+        "device_vendor": { "type": "keyword" },
+        "device_model": { "type": "keyword" },
+
+        "open_ports": { "type": "integer" },
+
+        "risk_score": { "type": "integer" },
+        "risk_level": { "type": "keyword" },
+        "risk_reasons": { "type": "keyword" },
+
+        "first_seen": { "type": "date" },
+        "last_seen": { "type": "date" },
+
+        "services": {
+          "type": "nested",
+          "properties": {
+            "service_id": { "type": "keyword" },
+
+            "port": { "type": "integer" },
+            "proto": { "type": "keyword" },
+
+            "service_guess": { "type": "keyword" },
+            "product": { "type": "keyword" },
+            "version": { "type": "keyword" },
+
+            "banner_hash": { "type": "keyword" },
+            "banner_sample": { "type": "text" },
+
+            "http": {
+              "properties": {
+                "status": { "type": "integer" },
+                "title": { "type": "text" },
+                "server": { "type": "keyword" }
+              }
+            },
+
+            "tls": {
+              "properties": {
+                "cn": { "type": "keyword" },
+                "issuer": { "type": "keyword" },
+                "san": { "type": "keyword" },
+                "not_after": { "type": "date" }
+              }
+            },
+
+            "ssh": {
+              "properties": {
+                "banner": { "type": "keyword" }
+              }
+            }
+          }
+        },
+
+        "findings": {
+          "type": "nested",
+          "properties": {
+            "finding_id": { "type": "keyword" },
+            "type": { "type": "keyword" },
+            "severity": { "type": "keyword" },
+            "confidence": { "type": "keyword" },
+            "status": { "type": "keyword" },
+
+            "cve_id": { "type": "keyword" },
+            "title": { "type": "text" },
+            "description": { "type": "text" },
+            "evidence": { "type": "text" },
+
+            "first_seen": { "type": "date" },
+            "last_seen": { "type": "date" }
+          }
+        }
+      }
+    }
+  }
+}
